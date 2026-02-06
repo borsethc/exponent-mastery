@@ -1,0 +1,321 @@
+{
+  "students": {
+    "2345": {
+      "id": "2345",
+      "lastSeen": "2026-02-05T13:21:51.836Z",
+      "sessions": []
+    },
+    "753541": {
+      "id": "753541",
+      "lastSeen": "2026-01-27T14:57:34.638Z",
+      "sessions": []
+    },
+    "klasdkf": {
+      "id": "klasdkf",
+      "lastSeen": "2026-01-14T15:47:42.084Z",
+      "sessions": [
+        {
+          "score": 10,
+          "total": 10,
+          "gameType": "practice",
+          "id": "ef8q7h2",
+          "timestamp": "2026-01-14T15:47:42.084Z"
+        }
+      ]
+    },
+    "borsethcTEST001": {
+      "id": "borsethcTEST001",
+      "lastSeen": "2026-01-14T16:05:21.106Z",
+      "sessions": []
+    },
+    "TEST001": {
+      "id": "TEST001",
+      "lastSeen": "2026-01-14T16:07:55.676Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "w7iyhs1",
+          "timestamp": "2026-01-14T16:07:55.633Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "ibw8ny0",
+          "timestamp": "2026-01-14T16:07:55.676Z"
+        }
+      ]
+    },
+    "chad": {
+      "id": "chad",
+      "lastSeen": "2026-01-14T16:20:33.226Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "942slac",
+          "timestamp": "2026-01-14T16:20:33.193Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "mgvuucg",
+          "timestamp": "2026-01-14T16:20:33.226Z"
+        }
+      ]
+    },
+    "asdf": {
+      "id": "asdf",
+      "lastSeen": "2026-01-14T16:41:05.774Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "qlh9g9d",
+          "timestamp": "2026-01-14T16:41:05.708Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "7s4xwgf",
+          "timestamp": "2026-01-14T16:41:05.774Z"
+        }
+      ]
+    },
+    "jjj": {
+      "id": "jjj",
+      "lastSeen": "2026-01-15T14:09:16.561Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "gk5pf6d",
+          "timestamp": "2026-01-14T16:42:24.185Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "hsk3rp6",
+          "timestamp": "2026-01-14T16:42:24.223Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "nr0zv2v",
+          "timestamp": "2026-01-14T18:41:53.028Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "179d8i9",
+          "timestamp": "2026-01-14T18:41:53.078Z"
+        }
+      ]
+    },
+    "taz": {
+      "id": "taz",
+      "lastSeen": "2026-01-14T18:39:42.451Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "7745ftn",
+          "timestamp": "2026-01-14T18:39:42.318Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "muhx4ja",
+          "timestamp": "2026-01-14T18:39:42.451Z"
+        }
+      ]
+    },
+    "hjujjh": {
+      "id": "hjujjh",
+      "lastSeen": "2026-01-14T19:15:16.066Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "0l8byo3",
+          "timestamp": "2026-01-14T19:15:16.036Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "rtp5d9q",
+          "timestamp": "2026-01-14T19:15:16.066Z"
+        }
+      ]
+    },
+    "hhh": {
+      "id": "hhh",
+      "lastSeen": "2026-01-14T19:17:42.268Z",
+      "sessions": []
+    },
+    "Ggg": {
+      "id": "Ggg",
+      "lastSeen": "2026-01-15T14:50:18.512Z",
+      "sessions": []
+    },
+    "Hhh": {
+      "id": "Hhh",
+      "lastSeen": "2026-01-27T15:01:01.628Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "jgd3dfp",
+          "timestamp": "2026-01-27T15:01:01.584Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "dlantop",
+          "timestamp": "2026-01-27T15:01:01.628Z"
+        }
+      ]
+    },
+    "Hhhh": {
+      "id": "Hhhh",
+      "lastSeen": "2026-01-15T14:43:07.317Z",
+      "sessions": []
+    },
+    "Dhdhd": {
+      "id": "Dhdhd",
+      "lastSeen": "2026-01-15T14:43:51.231Z",
+      "sessions": []
+    },
+    "Ggggg": {
+      "id": "Ggggg",
+      "lastSeen": "2026-01-15T14:46:42.210Z",
+      "sessions": []
+    },
+    "Hfjd": {
+      "id": "Hfjd",
+      "lastSeen": "2026-01-15T14:55:07.132Z",
+      "sessions": []
+    },
+    "Yyy": {
+      "id": "Yyy",
+      "lastSeen": "2026-01-15T20:10:31.692Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "huzkqmj",
+          "timestamp": "2026-01-15T20:10:31.646Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "l6rtaen",
+          "timestamp": "2026-01-15T20:10:31.692Z"
+        }
+      ]
+    },
+    "Ff": {
+      "id": "Ff",
+      "lastSeen": "2026-01-15T20:10:43.898Z",
+      "sessions": []
+    },
+    "dave": {
+      "id": "dave",
+      "lastSeen": "2026-01-17T02:04:23.398Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "e28kaga",
+          "timestamp": "2026-01-17T02:04:23.315Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "paf6n78",
+          "timestamp": "2026-01-17T02:04:23.398Z"
+        }
+      ]
+    },
+    " M": {
+      "id": " M",
+      "lastSeen": "2026-01-27T14:59:29.596Z",
+      "sessions": []
+    },
+    "M": {
+      "id": "M",
+      "lastSeen": "2026-01-27T15:02:12.441Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "n677u30",
+          "timestamp": "2026-01-27T15:02:12.400Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "nikf4n5",
+          "timestamp": "2026-01-27T15:02:12.441Z"
+        }
+      ]
+    },
+    "Avielle": {
+      "id": "Avielle",
+      "lastSeen": "2026-01-27T15:02:57.704Z",
+      "sessions": [
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "p57basa",
+          "timestamp": "2026-01-27T15:02:57.664Z"
+        },
+        {
+          "score": 0,
+          "total": 0,
+          "gameType": "practice",
+          "id": "3m78bsx",
+          "timestamp": "2026-01-27T15:02:57.704Z"
+        }
+      ]
+    },
+    "m": {
+      "id": "m",
+      "lastSeen": "2026-01-27T15:02:59.806Z",
+      "sessions": []
+    },
+    "Gyhhh": {
+      "id": "Gyhhh",
+      "lastSeen": "2026-02-05T13:30:51.263Z",
+      "sessions": []
+    },
+    "Chad2": {
+      "id": "Chad2",
+      "lastSeen": "2026-02-05T19:34:40.944Z",
+      "sessions": []
+    }
+  }
+}
