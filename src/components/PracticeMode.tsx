@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useGameLogic } from "@/hooks/useGameLogic";
+import { useGameLogic, ExponentGroup } from "@/hooks/useGameLogic";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { cn } from "@/lib/utils";
 import { Play, Loader2, ToggleLeft, ToggleRight, Delete } from "lucide-react";
@@ -79,7 +79,7 @@ export function PracticeMode({ isRunning, studentId, setIsRunning }: PracticeMod
                 studentId,
                 finalScore,
                 totalAttempts,
-                "practice",
+                "exponents", // GAME TYPE CHANGED
                 wrong,
                 isMultipleChoice,
                 selectedGroups as string[]
@@ -199,13 +199,13 @@ export function PracticeMode({ isRunning, studentId, setIsRunning }: PracticeMod
                         </div>
                     </div>
 
-                    {/* Factor Group Selection */}
+                    {/* Exponent Group Selection */}
                     <div className="flex flex-col items-center gap-3 w-full max-w-xs">
                         <span className="text-[10px] sm:text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                            Factor Focus
+                            Practice Focus
                         </span>
                         <div className="flex flex-wrap justify-center gap-2 w-full">
-                            {(["2-4", "5-7", "8-9"] as const).map(group => (
+                            {(["Squares", "Cubes", "Powers", "Properties"] as const).map(group => (
                                 <button
                                     key={group}
                                     onClick={() => toggleGroup(group)}
@@ -268,7 +268,7 @@ export function PracticeMode({ isRunning, studentId, setIsRunning }: PracticeMod
             </div>
 
             {/* Question Display */}
-            <div className="mb-8 flex flex-col items-center space-y-2">
+            <div className="mb-8 flex flex-col items-center space-y-2 min-h-[160px] justify-center">
                 {isRunning && currentQuestion ? (
                     <AnimatePresence mode="wait">
                         <motion.div
@@ -276,20 +276,56 @@ export function PracticeMode({ isRunning, studentId, setIsRunning }: PracticeMod
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
-                            className="flex items-center text-7xl sm:text-9xl font-light tracking-tighter text-white"
+                            className="flex items-center justify-center"
                         >
-                            <span>{currentQuestion.factor1}</span>
-                            <span className="mx-4 sm:mx-6 text-muted-foreground">×</span>
-                            <span>{currentQuestion.factor2}</span>
+                            {(!currentQuestion.type || currentQuestion.type === "standard") && (
+                                <div className="flex items-start text-8xl sm:text-9xl font-light tracking-tighter text-white">
+                                    <span>{currentQuestion.factor1}</span>
+                                    <sup className="text-4xl sm:text-6xl text-indigo-300 ml-1 mt-2">{currentQuestion.factor2}</sup>
+                                </div>
+                            )}
+
+                            {currentQuestion.type === "product" && (
+                                <div className="flex items-center gap-4 text-5xl sm:text-7xl font-light text-white">
+                                    <div className="flex items-start">
+                                        <span>{currentQuestion.factor1}</span>
+                                        <sup className="text-3xl sm:text-5xl text-indigo-300 ml-1">{currentQuestion.factor2}</sup>
+                                    </div>
+                                    <span className="text-muted-foreground">·</span>
+                                    <div className="flex items-start">
+                                        <span>{currentQuestion.factor1}</span>
+                                        <sup className="text-3xl sm:text-5xl text-indigo-300 ml-1">{currentQuestion.factor3}</sup>
+                                    </div>
+                                </div>
+                            )}
+
+                            {currentQuestion.type === "quotient" && (
+                                <div className="flex flex-col items-center gap-2 text-5xl sm:text-7xl font-light text-white">
+                                    <div className="flex items-start border-b-2 border-white/20 px-4 pb-2">
+                                        <span>{currentQuestion.factor1}</span>
+                                        <sup className="text-3xl sm:text-5xl text-indigo-300 ml-1">{currentQuestion.factor2}</sup>
+                                    </div>
+                                    <div className="flex items-start px-4">
+                                        <span>{currentQuestion.factor1}</span>
+                                        <sup className="text-3xl sm:text-5xl text-indigo-300 ml-1">{currentQuestion.factor3}</sup>
+                                    </div>
+                                </div>
+                            )}
+
+                            {currentQuestion.type === "power_rule" && (
+                                <div className="flex items-start text-6xl sm:text-8xl font-light text-white">
+                                    <span className="text-white/50">(</span>
+                                    <span>{currentQuestion.factor1}</span>
+                                    <sup className="text-3xl sm:text-5xl text-indigo-300 ml-1 mt-4">{currentQuestion.factor2}</sup>
+                                    <span className="text-white/50">)</span>
+                                    <sup className="text-3xl sm:text-5xl text-indigo-300 ml-1 mt-1">{currentQuestion.factor3}</sup>
+                                </div>
+                            )}
                         </motion.div>
                     </AnimatePresence>
                 ) : (
                     <div className="flex items-center justify-center h-32 text-xl text-muted-foreground tracking-widest uppercase animate-pulse">
-                        {/* 
-                         Previously "Press Start". 
-                         Now invalid state if isRunning is true but no question? 
-                         Handled by loading state above.
-                        */}
+                        {/* Status handled above */}
                     </div>
                 )}
             </div>

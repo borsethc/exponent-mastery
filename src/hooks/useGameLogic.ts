@@ -4,14 +4,16 @@ import { useState, useEffect, useCallback, useRef } from "react";
 
 export type Question = {
     id: string; // Unique ID for key mapping
-    factor1: number;
-    factor2: number;
+    factor1: number; // For Properties: Base
+    factor2: number; // For Properties: Exponent 1
+    factor3?: number; // For Properties: Exponent 2
+    type?: "standard" | "product" | "quotient" | "power_rule"; // To know how to render
     answer: number;
     options: number[];
 };
 
 export type GameState = "waiting" | "revealed" | "correct";
-export type FactorGroup = "2-4" | "5-7" | "8-9";
+export type ExponentGroup = "Squares" | "Cubes" | "Powers" | "Properties";
 
 interface SessionStats {
     correct: number;
@@ -23,85 +25,125 @@ interface SessionStats {
 
 const REVEAL_DELAY_MS = 5000; // 5 seconds to answer before reveal
 const NEXT_QUESTION_DELAY_MS = 2000; // Time to show result before next
+const TEST_MODE_QUESTIONS = 20;
 
-export function useGameLogic(isRunning: boolean) {
-    const [selectedGroups, setSelectedGroups] = useState<FactorGroup[]>(["2-4", "5-7", "8-9"]);
+export function useGameLogic(isRunning: boolean, isTestMode: boolean = false) {
+    const [selectedGroups, setSelectedGroups] = useState<ExponentGroup[]>(["Squares", "Cubes", "Powers", "Properties"]);
     const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
     const [userInput, setUserInput] = useState("");
     const [gameState, setGameState] = useState<GameState>("waiting");
     const [streak, setStreak] = useState(0);
     const [isWrong, setIsWrong] = useState(false);
     const [stats, setStats] = useState<SessionStats>(() => ({ correct: 0, wrongAttempts: 0, total: 0, startTime: Date.now() }));
+    const [testProgress, setTestProgress] = useState(0); // For Test Mode: Current Question Number
 
     // Timer for auto-reveal
-    const revealTimerRef = useRef<NodeJS.Timeout | null>(null);
+    const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const generateQuestion = useCallback(() => {
-        // Collect valid factors for f1 based on selected groups
-        const validF1s = new Set<number>();
-        if (selectedGroups.includes("2-4")) [2, 3, 4].forEach(n => validF1s.add(n));
-        if (selectedGroups.includes("5-7")) [5, 6, 7].forEach(n => validF1s.add(n));
-        if (selectedGroups.includes("8-9")) [8, 9].forEach(n => validF1s.add(n));
+        // Collect valid types based on selected groups
+        const validTypes: ExponentGroup[] = [];
+        if (selectedGroups.includes("Squares")) validTypes.push("Squares");
+        if (selectedGroups.includes("Cubes")) validTypes.push("Cubes");
+        if (selectedGroups.includes("Powers")) validTypes.push("Powers");
+        if (selectedGroups.includes("Properties")) validTypes.push("Properties");
 
-        // Default to all if somehow empty
-        const f1Options = validF1s.size > 0 ? Array.from(validF1s) : [2, 3, 4, 5, 6, 7, 8, 9];
+        // Default to Squares if empty
+        const groups = validTypes.length > 0 ? validTypes : ["Squares"];
+        const group = groups[Math.floor(Math.random() * groups.length)];
 
-        const f1 = f1Options[Math.floor(Math.random() * f1Options.length)];
-        const f2 = Math.floor(Math.random() * 8) + 2; // 2 to 9 (exclude 1)
-        const answer = f1 * f2;
+        let base = 2;
+        let exp1 = 2;
+        let exp2 = 0; // Only used for properties
+        let answer = 0;
+        let questionType: Question["type"] = "standard";
 
-        // Randomize answer position while keeping sorted order
+        switch (group) {
+            case "Squares":
+                base = Math.floor(Math.random() * 15) + 1;
+                exp1 = 2;
+                answer = Math.pow(base, 2);
+                break;
+            case "Cubes":
+                base = Math.floor(Math.random() * 10) + 1;
+                exp1 = 3;
+                answer = Math.pow(base, 3);
+                break;
+            case "Powers":
+                if (Math.random() < 0.5) {
+                    base = 2;
+                    exp1 = Math.floor(Math.random() * 11);
+                } else {
+                    base = 10;
+                    exp1 = Math.floor(Math.random() * 7);
+                }
+                answer = Math.pow(base, exp1);
+                break;
+            case "Properties":
+                base = Math.floor(Math.random() * 9) + 2; // Base 2-10
+                const rule = Math.random();
+                if (rule < 0.33) {
+                    // Product Rule: x^a * x^b = x^(a+b)
+                    questionType = "product";
+                    exp1 = Math.floor(Math.random() * 6) + 1; // 1-6
+                    exp2 = Math.floor(Math.random() * 6) + 1;
+                    answer = exp1 + exp2;
+                } else if (rule < 0.66) {
+                    // Quotient Rule: x^a / x^b = x^(a-b)
+                    questionType = "quotient";
+                    exp2 = Math.floor(Math.random() * 5) + 1; // denominator exp
+                    const result = Math.floor(Math.random() * 5) + 1; // result exp
+                    exp1 = exp2 + result; // numerator needs to be larger
+                    answer = result;
+                } else {
+                    // Power Rule: (x^a)^b = x^(a*b)
+                    questionType = "power_rule";
+                    exp1 = Math.floor(Math.random() * 4) + 1; // small numbers
+                    exp2 = Math.floor(Math.random() * 3) + 2;
+                    answer = exp1 * exp2;
+                }
+                break;
+        }
+
+        // Generate Options
         const numOptions = 4;
-
-        // 1. Determine how many numbers should be smaller than the answer (0 to 3)
-        // Constraint: We can't have more smaller numbers than (answer - 1)
-        // e.g., if answer is 2, smaller can only be 1 (value 1).
-        const maxPossibleSmaller = Math.max(0, answer - 1);
-        // We want at most 3 smaller (if answer is large enough)
-        const maxAllowedSmaller = Math.min(numOptions - 1, maxPossibleSmaller);
-
-        // Pick a random number of smaller options [0..maxAllowedSmaller]
-        const targetSmallerCount = Math.floor(Math.random() * (maxAllowedSmaller + 1));
-
-        // The rest must be larger options
-        // targetLargerCount = (numOptions - 1) - targetSmallerCount
-
         const optionsSet = new Set<number>();
         optionsSet.add(answer);
 
-        // 2. Generate smaller numbers
-        // We need 'targetSmallerCount' unique numbers < answer
-        while (optionsSet.size < 1 + targetSmallerCount) {
-            const range = 10; // look within 10 numbers
-            const minVal = Math.max(1, answer - range);
-            const maxVal = answer - 1;
-
-            // If range is tight, we might loop a bit, but Set handles uniqueness.
-            const val = Math.floor(Math.random() * (maxVal - minVal + 1)) + minVal;
-            optionsSet.add(val);
-        }
-
-        // 3. Generate larger numbers
-        // We need to fill the rest of the slots
         while (optionsSet.size < numOptions) {
-            const range = 10;
-            const minVal = answer + 1;
-            const maxVal = answer + range; // e.g. answer + 10
+            let val = answer;
+            const range = answer < 10 ? 5 : Math.floor(answer * 0.5);
 
-            const val = Math.floor(Math.random() * (maxVal - minVal + 1)) + minVal;
-            optionsSet.add(val);
+            // Distractors vary by question type
+            if (questionType !== "standard") {
+                // Common mistakes for properties
+                if (Math.random() < 0.5) val = answer + (Math.random() < 0.5 ? 1 : -1);
+                else if (questionType === "product") val = exp1 * exp2; // multiplied instead of added
+                else if (questionType === "quotient") val = exp1 + exp2; // added instead of subtracted
+                else if (questionType === "power_rule") val = exp1 + exp2; // added instead of multiplied
+            } else {
+                val = answer + (Math.floor(Math.random() * range * 2) - range);
+            }
+
+            if (val >= 0 && val !== answer) {
+                optionsSet.add(val);
+            } else {
+                optionsSet.add(Math.floor(Math.random() * 20) + answer + 1);
+            }
         }
 
         return {
             id: Math.random().toString(36).substring(2, 9),
-            factor1: f1,
-            factor2: f2,
+            factor1: base,
+            factor2: exp1,
+            factor3: exp2,
+            type: questionType,
             answer: answer,
             options: Array.from(optionsSet).sort((a, b) => a - b)
         };
     }, [selectedGroups]);
 
-    const toggleGroup = useCallback((group: FactorGroup) => {
+    const toggleGroup = useCallback((group: ExponentGroup) => {
         setSelectedGroups(prev => {
             // Prevent deselecting specific group if it's the only one
             if (prev.includes(group) && prev.length === 1) return prev;
@@ -122,21 +164,36 @@ export function useGameLogic(isRunning: boolean) {
         const val = parseInt(input);
         if (isNaN(val)) return;
 
-        if (val === currentQuestion.answer) {
-            setGameState("correct");
-            setStreak((s) => s + 1);
-            setStats((prev) => ({ ...prev, correct: prev.correct + 1, total: prev.total + 1 }));
+        const isCorrect = val === currentQuestion.answer;
 
+        // Record Stats
+        setStats((prev) => ({
+            ...prev,
+            correct: prev.correct + (isCorrect ? 1 : 0),
+            total: prev.total + 1,
+            wrongAttempts: prev.wrongAttempts + (isCorrect ? 0 : 1) // In Test, wrong = wrong
+        }));
+
+        if (isTestMode) {
+            // In Test Mode, we just move on immediately regardless of correctness
+            setTestProgress(p => p + 1);
+            nextQuestion();
+            return;
+        }
+
+        // Practice Mode Logic (Feedback)
+        if (isCorrect) {
+            setGameState("correct");
+            setStreak((s: number) => s + 1);
             // Move to next question after delay
             setTimeout(nextQuestion, 500);
         } else {
-            // Wrong answer logic
+            // Wrong answer logic (Retry allowed in Practice)
             setIsWrong(true);
-            setStats((prev) => ({ ...prev, wrongAttempts: prev.wrongAttempts + 1 }));
             setTimeout(() => setIsWrong(false), 500);
             setUserInput("");
         }
-    }, [currentQuestion, gameState, nextQuestion]);
+    }, [currentQuestion, gameState, nextQuestion, isTestMode]);
 
     // Formatting input
     const setInput = (val: string) => {
@@ -157,12 +214,14 @@ export function useGameLogic(isRunning: boolean) {
         }
     };
 
-    // Check answer on input change removed in favor of direct check in setInput
-
 
     // Timer Effect
     useEffect(() => {
         if (!isRunning) return;
+
+        // Disable auto-reveal for Test Mode
+        if (isTestMode) return;
+
         if (gameState === "waiting") {
             revealTimerRef.current = setTimeout(() => {
                 setGameState("revealed");
@@ -176,12 +235,15 @@ export function useGameLogic(isRunning: boolean) {
         return () => {
             if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
         };
-    }, [gameState, nextQuestion, isRunning]);
+    }, [gameState, nextQuestion, isRunning, isTestMode]);
 
     // Initial load
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        if (isRunning && !currentQuestion) nextQuestion();
+        if (isRunning && !currentQuestion) {
+            setTestProgress(0);
+            setStats({ correct: 0, wrongAttempts: 0, total: 0, startTime: Date.now() });
+            nextQuestion();
+        }
     }, [isRunning, currentQuestion, nextQuestion]);
 
     return {
@@ -193,6 +255,8 @@ export function useGameLogic(isRunning: boolean) {
         isWrong,
         stats,
         selectedGroups,
-        toggleGroup
+        toggleGroup,
+        testProgress, // Expose for UI
+        maxQuestions: TEST_MODE_QUESTIONS
     };
 }

@@ -50,7 +50,7 @@
     },
     "chad": {
       "id": "chad",
-      "lastSeen": "2026-01-14T16:20:33.226Z",
+      "lastSeen": "2026-02-06T18:28:49.408Z",
       "sessions": [
         {
           "score": 0,
@@ -65,8 +65,33 @@
           "gameType": "practice",
           "id": "mgvuucg",
           "timestamp": "2026-01-14T16:20:33.226Z"
+        },
+        {
+          "score": 100,
+          "total": 100,
+          "gameType": "match_game",
+          "wrong": 0,
+          "isMultipleChoice": false,
+          "selectedFactors": [
+            "Properties_Drag"
+          ],
+          "id": "iawp1ia",
+          "timestamp": "2026-02-06T17:47:08.553Z"
+        },
+        {
+          "score": 100,
+          "total": 100,
+          "gameType": "match_game",
+          "wrong": 0,
+          "isMultipleChoice": false,
+          "selectedFactors": [
+            "Properties_Drag"
+          ],
+          "id": "2weix1w",
+          "timestamp": "2026-02-06T17:49:08.166Z"
         }
-      ]
+      ],
+      "loginCount": 16
     },
     "asdf": {
       "id": "asdf",
@@ -315,6 +340,12 @@
     "Chad2": {
       "id": "Chad2",
       "lastSeen": "2026-02-05T19:34:40.944Z",
+      "sessions": []
+    },
+    "CHad": {
+      "id": "CHad",
+      "lastSeen": "2026-02-06T18:26:25.255Z",
+      "loginCount": 1,
       "sessions": []
     }
   }
